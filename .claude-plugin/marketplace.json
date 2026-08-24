@@ -1,0 +1,14 @@
+{
+  "name": "tencentcloud-api-skill",
+  "owner": {
+    "name": "yoosful"
+  },
+  "plugins": [
+    {
+      "name": "tcapi",
+      "description": "Call Tencent Cloud APIs (200+ products: CVM, COS, VPC, TKE, MPS...) via tccli with doc-first lookup and built-in error handling",
+      "source": "./",
+      "version": "1.0.0"
+    }
+  ]
+}

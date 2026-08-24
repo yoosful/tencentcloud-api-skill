@@ -4,6 +4,37 @@ An agent skill for calling **Tencent Cloud APIs** via `tccli` — query, create,
 
 English translation of the original [`tencentcloud-api-skill`](https://clawhub.ai/tencent-adm/skills/tencentcloud-api-skill) published by Tencent's open-source org ([@tencent-adm](https://clawhub.ai/tencent-adm)) on ClawHub. Original license: **MIT-0**.
 
+## One-shot install (Claude Code)
+
+Run inside Claude Code:
+
+```
+/plugin marketplace add yoosful/tencentcloud-api-skill
+/plugin install tcapi@tencentcloud-api-skill
+```
+
+Then authenticate once (browser OAuth):
+
+```sh
+tccli auth login
+```
+
+That's it — ask things like *"list my CVM instances in Singapore"* or *"create a COS bucket"*.
+
+## Alternative: universal installer
+
+```sh
+npx skills add yoosful/tencentcloud-api-skill
+```
+
+## Alternative: manual install
+
+```sh
+git clone --depth 1 https://github.com/yoosful/tencentcloud-api-skill.git
+mkdir -p ~/.claude/skills
+cp -r tencentcloud-api-skill/skills/tcapi ~/.claude/skills/
+```
+
 ## What it does
 
 The skill teaches the agent a disciplined 4-step workflow instead of blindly calling APIs:
@@ -16,26 +47,15 @@ The skill teaches the agent a disciplined 4-step workflow instead of blindly cal
 ## Files
 
 ```
-├── SKILL.md                 # Main skill card (English)
-└── references/
-    ├── install.md           # How to install tccli
-    ├── refs.md              # Documentation lookup procedure
-    └── auth.md              # Credential configuration (OAuth, multi-account)
+├── .claude-plugin/          # Claude Code plugin marketplace manifests
+├── skills/tcapi/
+│   ├── SKILL.md             # Main skill card (English)
+│   └── references/
+│       ├── install.md       # How to install tccli
+│       ├── refs.md          # Documentation lookup procedure
+│       └── auth.md          # Credential configuration (OAuth, multi-account)
+└── LICENSE                  # MIT-0
 ```
-
-## Installation
-
-Copy the directory into your agent's skills folder:
-
-```sh
-# Claude Code (project-scoped)
-cp -r . /path/to/project/.claude/skills/tencentcloud-api
-
-# Claude Code (global)
-cp -r . ~/.claude/skills/tencentcloud-api
-```
-
-Prerequisite: [`tccli`](https://github.com/TencentCloud/tencentcloud-cli) installed and authenticated (`tccli auth login`).
 
 ## Example usage
 

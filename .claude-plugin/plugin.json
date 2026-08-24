@@ -1,0 +1,9 @@
+{
+  "name": "tcapi",
+  "version": "1.0.0",
+  "description": "Tencent Cloud API assistant — query, create, and manage Tencent Cloud resources via tccli",
+  "author": {
+    "name": "yoosful"
+  },
+  "license": "MIT-0"
+}
